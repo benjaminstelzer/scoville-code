@@ -1,33 +1,34 @@
 # Scoville Code
 
-Passing tests are useful. Passing tests for the wrong behavior, rather less so.
-Scoville Code keeps implementation, debugging and review tied to the result you
-asked for. The agent finds the cause, works with the existing architecture and
-checks what actually changed.
+All the tests pass. The checkout still charges the wrong amount when you
+combine a coupon with free shipping. Both statements can be true.
+
+Scoville Code helps an agent find the cause, fix it in the right place and
+check the case that failed. It also helps you review someone else's patch.
 
 Scoville measures chili heat. Code aims for sharper reasoning before a small
 fix acquires its own framework.
 
 ## How it works
 
-- Before writing, the agent looks for what the project already has: the
-  function that does the job, the module it belongs in and the way the project
-  builds that kind of thing. It doesn't add a second implementation beside
-  the one that works.
-- It starts from the simplest approach that solves the request. A safeguard, an
-  abstraction or a test needs a situation in this application that calls for it - a local
-  script is not hardened like a payment service.
-- It picks the test that proves the requested behavior and reports that test by name. A bug is
-  confirmed before it is fixed and then covered by a passing test. Behavior
-  whose failure would charge a wrong amount, grant access, lose data or open
-  a security hole also gets a test that is seen failing first. "All tests
-  pass" doesn't count when the relevant test wasn't among them.
-- The report keeps what was observed apart from what remains unverified.
-- Your architecture and project rules come first.
-- Where the host can start a separate agent, a change to code behavior is
-  read once by an agent that hasn't seen the author's reasoning.
-- A review goes through the same points in someone else's change and names
-  the place, the problem and what to use instead.
+- The agent starts with your project rules and the code that already does
+  related work. Before adding a function, it checks whether you have one
+  that does the job.
+- It chooses the simplest solution that meets your requirements. A safeguard,
+  an abstraction or an extra test needs a reason in this project. A local
+  script and a payment service rarely need the same precautions.
+- For a bug, the agent confirms the problem before fixing it and runs a test
+  that covers the fix. If a failure could charge the wrong amount, grant
+  access, lose data or compromise security, the agent must first see that
+  test fail.
+- If the host can start another agent, a fresh reviewer reads each change
+  in behavior without seeing the author's reasoning.
+- The agent names the test it ran, reports what it observed and tells you
+  what it couldn't verify.
+
+When you ask for a review, the agent applies the same checks to the patch.
+For each finding, it shows you where the problem is, why it matters and
+what to change.
 
 ## What it costs
 
@@ -97,17 +98,15 @@ the referenced file and tells you if it can't find it.
 
 ## Background
 
-Code grew from engineering work in large, evolving projects. Early versions
-could turn a small change into a ritual: extra safeguards, repeated checks and
-elaborate proof that added little to the result. The useful shift was toward
-the actual problem, a maintainable solution and tests that protect real
-behavior.
+With early versions of Code, a small fix could take an impressive amount
+of work. The agent would add safeguards, run similar checks several times
+and document the lot. It could still miss the case that failed.
 
-In a review of 18 real changes that each hid a defect, Claude Opus 5.5 found 15
-with Code and 11 without, and `gpt-6.2-sol` found 11 to 12 with Code and 10
-without.
+I tested Code on 18 changes from real projects. Each contained a bug that
+was fixed later. Claude Opus 5.5 found 15 of the 18 with Code and 11 without
+it. `gpt-6.2-sol` found 11 to 12 with Code and 10 without it.
 
-The [full instructions](https://github.com/benjaminstelzer/scoville-code/blob/main/scoville-code/SKILL.md) are what the agent reads.
+Read the [instructions the agent follows](https://github.com/benjaminstelzer/scoville-code/blob/main/scoville-code/SKILL.md).
 The [development notes](https://github.com/benjaminstelzer/scoville-suite/blob/main/members/scoville-code/development/README.md)
 have the test tables and the sources.
 

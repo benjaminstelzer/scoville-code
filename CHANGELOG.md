@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 - Checking the case that failed
+
+The checkout example in the README shows which behavior to test and when
+the agent needs to see a test fail before it changes the code.
+
 ## 2026-12-14 - A hint for the active model
 
 Scoville Code now checks which model is working on your code. It asks
