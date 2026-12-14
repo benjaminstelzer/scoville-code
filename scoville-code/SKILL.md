@@ -107,6 +107,33 @@ Family owners, in suite order:
 - `scoville-skillwriter`: Skill and reusable prompt wording for frontier models.
 - `scoville-clear-prose`: German and English prose that a reader follows on the first reading.
 
+## Choose the model hint
+
+Before designing, diagnosing or reviewing code, check the exact active
+model name or ID supplied by the system or host, including Claude Code.
+Reuse that identification for this request, including one already made by
+Scoville Clear Prose. Check again if the model changes.
+
+If needed and permitted in the Codex app, read your own `CODEX_THREAD_ID`
+from the environment and call `read_thread` with that value as `threadId`
+and `includeTurns: false`. Verify that `thread.id` matches before extracting
+only `thread.model`. Keep session details private. Never use another session,
+logs, configured defaults, user text or guesses to identify the model.
+
+Read only the matching model hint. Without an exact match, continue with
+the common rules without asking. All other references still apply as
+specified below.
+
+| Active model | Hint |
+| --- | --- |
+| GPT-6.2 Sol (`gpt-6.2-sol`) | [Existing operations](references/sol.md) |
+| GPT-6.3 Astra (`gpt-6.3-astra`) | [Paths without reuse](references/astra.md) |
+| Claude Opus 5.5 (`claude-opus-5-5`) | [Peak memory](references/opus.md) |
+| Claude Fable 5.2 (`claude-fable-5-2`) | [Work per user action](references/fable.md) |
+
+Use the hint where its condition holds. It adds no reporting requirement
+and by itself justifies neither a finding nor a change.
+
 ## 1. Understand the request and the path it touches
 
 Apply the project rules before acting, using any complete copy already in

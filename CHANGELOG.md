@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-14 - A hint for the active model
+
+Scoville Code now checks which model is working on your code. It asks
+GPT-6.2 Sol to look for existing functions that could replace custom code
+and GPT-6.3 Astra to check how often a caller repeats an expensive calculation.
+Claude Opus 5.5 looks at how much data stays in memory at once. Claude
+Fable 5.2 checks how much work a single user action triggers across callbacks.
+
+The same quality rules apply to every model. If the agent can't identify
+the exact model, it skips the hint.
+
 ## 2026-12-01 - README checked against Clear Prose
 
 The convention files are explained once, under Configuration, and the introduction says who does what. The README and its development notes were checked against the rules of Scoville Clear Prose, and the sentences that made a reader go back were rewritten.
